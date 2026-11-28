@@ -48,7 +48,9 @@ FX Hammer .sav is a 32,768-byte SRAM dump:
 - Effect data at 0x400 + index×0x100 (up to 32 frames × 8 bytes each)
 
 Each frame: duration, ch2_pan, ch2_vol, ch2_duty, ch2_freq, ch4_pan, ch4_vol, ch4_freq.
-Duration 0 = end marker. Pan 0x22 = both speakers.
+Duration 1 = 1/64 s, 0 = end marker. Pan bytes differ per channel: ch2 0x22, **ch4 0x88**
+(0x22 on ch4 silences the noise). Volume bytes with pace 0 (e.g. 0xB8) are constant, not fading.
+ch2_freq is a note index 0x40 + 2k (max 0xCE). See `references/sav_format.md`.
 
 ## Audio-to-UGE Conversion
 
